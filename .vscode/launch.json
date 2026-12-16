@@ -1,0 +1,47 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Web iOS :8100",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "deviceId": "web-server",
+      "args": [
+        "--web-hostname",
+        "localhost",
+        "--web-port",
+        "8100"
+      ]
+    },
+    {
+      "name": "Web Android :8101",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "deviceId": "web-server",
+      "args": [
+        "--web-hostname",
+        "localhost",
+        "--web-port",
+        "8101",
+        "--dart-define=WEB_PLATFORM=android"
+      ]
+    },
+    {
+      "name": "Устройство",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "iOS + Android в браузере",
+      "configurations": [
+        "Web iOS :8100",
+        "Web Android :8101"
+      ]
+    }
+  ]
+}

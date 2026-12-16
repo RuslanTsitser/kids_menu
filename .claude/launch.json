@@ -1,0 +1,36 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web-ios",
+      "runtimeExecutable": "fvm",
+      "runtimeArgs": [
+        "flutter",
+        "run",
+        "-d",
+        "web-server",
+        "--web-hostname",
+        "localhost",
+        "--web-port",
+        "8100"
+      ],
+      "port": 8100
+    },
+    {
+      "name": "web-android",
+      "runtimeExecutable": "fvm",
+      "runtimeArgs": [
+        "flutter",
+        "run",
+        "-d",
+        "web-server",
+        "--web-hostname",
+        "localhost",
+        "--web-port",
+        "8101",
+        "--dart-define=WEB_PLATFORM=android"
+      ],
+      "port": 8101
+    }
+  ]
+}

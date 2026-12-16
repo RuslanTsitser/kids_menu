@@ -1,0 +1,607 @@
+[
+ {
+  "id": "oat",
+  "title": "Овсянка с бананом",
+  "emoji": "🥣",
+  "meal": "breakfast",
+  "minAge": 1,
+  "minutes": 10,
+  "allergens": [
+   "gluten",
+   "milk"
+  ],
+  "ingredients": [
+   {
+    "name": "Овсяные хлопья",
+    "amount": 40,
+    "unit": "г"
+   },
+   {
+    "name": "Молоко",
+    "amount": 150,
+    "unit": "мл"
+   },
+   {
+    "name": "Банан",
+    "amount": 1,
+    "unit": "шт"
+   }
+  ],
+  "steps": [
+   "Сварите хлопья на молоке 5 минут.",
+   "Добавьте размятый банан."
+  ]
+ },
+ {
+  "id": "omelet",
+  "title": "Омлет с брокколи",
+  "emoji": "🍳",
+  "meal": "breakfast",
+  "minAge": 1,
+  "minutes": 15,
+  "allergens": [
+   "eggs",
+   "milk"
+  ],
+  "ingredients": [
+   {
+    "name": "Яйца",
+    "amount": 2,
+    "unit": "шт"
+   },
+   {
+    "name": "Молоко",
+    "amount": 50,
+    "unit": "мл"
+   },
+   {
+    "name": "Брокколи",
+    "amount": 80,
+    "unit": "г"
+   }
+  ],
+  "steps": [
+   "Отварите брокколи до мягкости.",
+   "Залейте взбитыми яйцами с молоком.",
+   "Готовьте под крышкой 7 минут."
+  ]
+ },
+ {
+  "id": "buckwheat",
+  "title": "Гречневая каша с грушей",
+  "emoji": "🍐",
+  "meal": "breakfast",
+  "minAge": 1,
+  "minutes": 20,
+  "allergens": [],
+  "ingredients": [
+   {
+    "name": "Гречка",
+    "amount": 50,
+    "unit": "г"
+   },
+   {
+    "name": "Груша",
+    "amount": 1,
+    "unit": "шт"
+   }
+  ],
+  "steps": [
+   "Сварите гречку.",
+   "Добавьте тёртую грушу."
+  ]
+ },
+ {
+  "id": "syrniki",
+  "title": "Сырники из печи",
+  "emoji": "🥞",
+  "meal": "breakfast",
+  "minAge": 2,
+  "minutes": 30,
+  "allergens": [
+   "milk",
+   "eggs",
+   "gluten"
+  ],
+  "ingredients": [
+   {
+    "name": "Творог",
+    "amount": 200,
+    "unit": "г"
+   },
+   {
+    "name": "Яйца",
+    "amount": 1,
+    "unit": "шт"
+   },
+   {
+    "name": "Мука",
+    "amount": 30,
+    "unit": "г"
+   }
+  ],
+  "steps": [
+   "Смешайте ингредиенты.",
+   "Сформируйте сырники.",
+   "Запекайте 20 минут при 180 °C."
+  ]
+ },
+ {
+  "id": "ricepumpkin",
+  "title": "Рисовая каша с тыквой",
+  "emoji": "🎃",
+  "meal": "breakfast",
+  "minAge": 1,
+  "minutes": 25,
+  "allergens": [],
+  "ingredients": [
+   {
+    "name": "Рис",
+    "amount": 40,
+    "unit": "г"
+   },
+   {
+    "name": "Тыква",
+    "amount": 100,
+    "unit": "г"
+   }
+  ],
+  "steps": [
+   "Сварите рис с кубиками тыквы.",
+   "Разомните вилкой."
+  ]
+ },
+ {
+  "id": "chickensoup",
+  "title": "Куриный суп с вермишелью",
+  "emoji": "🍲",
+  "meal": "lunch",
+  "minAge": 1,
+  "minutes": 40,
+  "allergens": [
+   "gluten"
+  ],
+  "ingredients": [
+   {
+    "name": "Куриное филе",
+    "amount": 120,
+    "unit": "г"
+   },
+   {
+    "name": "Вермишель",
+    "amount": 30,
+    "unit": "г"
+   },
+   {
+    "name": "Морковь",
+    "amount": 1,
+    "unit": "шт"
+   },
+   {
+    "name": "Картофель",
+    "amount": 2,
+    "unit": "шт"
+   }
+  ],
+  "steps": [
+   "Сварите бульон из филе.",
+   "Добавьте овощи на 15 минут.",
+   "Всыпьте вермишель за 5 минут до конца."
+  ]
+ },
+ {
+  "id": "turkeyrice",
+  "title": "Тефтели из индейки с рисом и овощным соусом",
+  "emoji": "🍛",
+  "meal": "lunch",
+  "minAge": 1,
+  "minutes": 35,
+  "allergens": [],
+  "ingredients": [
+   {
+    "name": "Фарш индейки",
+    "amount": 150,
+    "unit": "г"
+   },
+   {
+    "name": "Рис",
+    "amount": 40,
+    "unit": "г"
+   },
+   {
+    "name": "Морковь",
+    "amount": 1,
+    "unit": "шт"
+   },
+   {
+    "name": "Кабачок",
+    "amount": 100,
+    "unit": "г"
+   }
+  ],
+  "steps": [
+   "Смешайте фарш с рисом.",
+   "Сформируйте тефтели.",
+   "Тушите с овощами 25 минут."
+  ]
+ },
+ {
+  "id": "codpuree",
+  "title": "Треска с картофельным пюре",
+  "emoji": "🐟",
+  "meal": "lunch",
+  "minAge": 1,
+  "minutes": 30,
+  "allergens": [
+   "fish",
+   "milk"
+  ],
+  "ingredients": [
+   {
+    "name": "Треска",
+    "amount": 120,
+    "unit": "г"
+   },
+   {
+    "name": "Картофель",
+    "amount": 3,
+    "unit": "шт"
+   },
+   {
+    "name": "Молоко",
+    "amount": 50,
+    "unit": "мл"
+   }
+  ],
+  "steps": [
+   "Приготовьте треску на пару.",
+   "Сделайте пюре с молоком.",
+   "Проверьте рыбу на кости."
+  ]
+ },
+ {
+  "id": "lentil",
+  "title": "Чечевичный крем-суп",
+  "emoji": "🥕",
+  "meal": "lunch",
+  "minAge": 1,
+  "minutes": 30,
+  "allergens": [],
+  "ingredients": [
+   {
+    "name": "Красная чечевица",
+    "amount": 60,
+    "unit": "г"
+   },
+   {
+    "name": "Морковь",
+    "amount": 1,
+    "unit": "шт"
+   },
+   {
+    "name": "Картофель",
+    "amount": 1,
+    "unit": "шт"
+   }
+  ],
+  "steps": [
+   "Сварите овощи с чечевицей.",
+   "Пробейте блендером."
+  ]
+ },
+ {
+  "id": "pasta",
+  "title": "Паста с томатным соусом и сыром",
+  "emoji": "🍝",
+  "meal": "lunch",
+  "minAge": 2,
+  "minutes": 20,
+  "allergens": [
+   "gluten",
+   "milk"
+  ],
+  "ingredients": [
+   {
+    "name": "Паста",
+    "amount": 60,
+    "unit": "г"
+   },
+   {
+    "name": "Помидоры",
+    "amount": 2,
+    "unit": "шт"
+   },
+   {
+    "name": "Сыр",
+    "amount": 30,
+    "unit": "г"
+   }
+  ],
+  "steps": [
+   "Отварите пасту.",
+   "Потушите помидоры 10 минут.",
+   "Смешайте и посыпьте сыром."
+  ]
+ },
+ {
+  "id": "yogurt",
+  "title": "Йогурт с ягодами",
+  "emoji": "🫐",
+  "meal": "snack",
+  "minAge": 1,
+  "minutes": 5,
+  "allergens": [
+   "milk"
+  ],
+  "ingredients": [
+   {
+    "name": "Йогурт без сахара",
+    "amount": 120,
+    "unit": "г"
+   },
+   {
+    "name": "Ягоды",
+    "amount": 50,
+    "unit": "г"
+   }
+  ],
+  "steps": [
+   "Смешайте йогурт с размятыми ягодами."
+  ]
+ },
+ {
+  "id": "applebake",
+  "title": "Запечённое яблоко",
+  "emoji": "🍎",
+  "meal": "snack",
+  "minAge": 1,
+  "minutes": 25,
+  "allergens": [],
+  "ingredients": [
+   {
+    "name": "Яблоко",
+    "amount": 1,
+    "unit": "шт"
+   }
+  ],
+  "steps": [
+   "Запекайте 20 минут при 180 °C.",
+   "Остудите и снимите кожуру."
+  ]
+ },
+ {
+  "id": "hummus",
+  "title": "Хумус с палочками огурца",
+  "emoji": "🥒",
+  "meal": "snack",
+  "minAge": 2,
+  "minutes": 10,
+  "allergens": [],
+  "ingredients": [
+   {
+    "name": "Нут",
+    "amount": 80,
+    "unit": "г"
+   },
+   {
+    "name": "Огурец",
+    "amount": 1,
+    "unit": "шт"
+   }
+  ],
+  "steps": [
+   "Пробейте варёный нут блендером.",
+   "Подайте с огурцом."
+  ]
+ },
+ {
+  "id": "nutbanana",
+  "title": "Банан с арахисовой пастой",
+  "emoji": "🍌",
+  "meal": "snack",
+  "minAge": 3,
+  "minutes": 5,
+  "allergens": [
+   "nuts"
+  ],
+  "ingredients": [
+   {
+    "name": "Банан",
+    "amount": 1,
+    "unit": "шт"
+   },
+   {
+    "name": "Арахисовая паста",
+    "amount": 15,
+    "unit": "г"
+   }
+  ],
+  "steps": [
+   "Нарежьте банан.",
+   "Намажьте тонким слоем пасту."
+  ]
+ },
+ {
+  "id": "smoothie",
+  "title": "Смузи из груши и шпината",
+  "emoji": "🥬",
+  "meal": "snack",
+  "minAge": 1,
+  "minutes": 5,
+  "allergens": [],
+  "ingredients": [
+   {
+    "name": "Груша",
+    "amount": 1,
+    "unit": "шт"
+   },
+   {
+    "name": "Шпинат",
+    "amount": 30,
+    "unit": "г"
+   }
+  ],
+  "steps": [
+   "Взбейте всё в блендере."
+  ]
+ },
+ {
+  "id": "cutlets",
+  "title": "Паровые котлеты с кабачком",
+  "emoji": "🥘",
+  "meal": "dinner",
+  "minAge": 1,
+  "minutes": 30,
+  "allergens": [
+   "eggs"
+  ],
+  "ingredients": [
+   {
+    "name": "Фарш индейки",
+    "amount": 150,
+    "unit": "г"
+   },
+   {
+    "name": "Кабачок",
+    "amount": 100,
+    "unit": "г"
+   },
+   {
+    "name": "Яйца",
+    "amount": 1,
+    "unit": "шт"
+   }
+  ],
+  "steps": [
+   "Смешайте фарш с тёртым кабачком и яйцом.",
+   "Готовьте на пару 25 минут."
+  ]
+ },
+ {
+  "id": "salmon",
+  "title": "Лосось с рисом",
+  "emoji": "🍣",
+  "meal": "dinner",
+  "minAge": 1,
+  "minutes": 25,
+  "allergens": [
+   "fish"
+  ],
+  "ingredients": [
+   {
+    "name": "Лосось",
+    "amount": 120,
+    "unit": "г"
+   },
+   {
+    "name": "Рис",
+    "amount": 50,
+    "unit": "г"
+   }
+  ],
+  "steps": [
+   "Запеките лосось 15 минут.",
+   "Отварите рис.",
+   "Проверьте рыбу на кости."
+  ]
+ },
+ {
+  "id": "stew",
+  "title": "Овощное рагу с курицей",
+  "emoji": "🫕",
+  "meal": "dinner",
+  "minAge": 1,
+  "minutes": 35,
+  "allergens": [],
+  "ingredients": [
+   {
+    "name": "Куриное филе",
+    "amount": 120,
+    "unit": "г"
+   },
+   {
+    "name": "Кабачок",
+    "amount": 100,
+    "unit": "г"
+   },
+   {
+    "name": "Картофель",
+    "amount": 2,
+    "unit": "шт"
+   },
+   {
+    "name": "Помидоры",
+    "amount": 1,
+    "unit": "шт"
+   }
+  ],
+  "steps": [
+   "Нарежьте всё кубиками.",
+   "Тушите 25 минут."
+  ]
+ },
+ {
+  "id": "casserole",
+  "title": "Творожная запеканка",
+  "emoji": "🍮",
+  "meal": "dinner",
+  "minAge": 1,
+  "minutes": 40,
+  "allergens": [
+   "milk",
+   "eggs"
+  ],
+  "ingredients": [
+   {
+    "name": "Творог",
+    "amount": 250,
+    "unit": "г"
+   },
+   {
+    "name": "Яйца",
+    "amount": 1,
+    "unit": "шт"
+   },
+   {
+    "name": "Яблоко",
+    "amount": 1,
+    "unit": "шт"
+   }
+  ],
+  "steps": [
+   "Смешайте творог, яйцо и яблоко.",
+   "Запекайте 30 минут при 180 °C."
+  ]
+ },
+ {
+  "id": "buckturkey",
+  "title": "Гречка с индейкой",
+  "emoji": "🍚",
+  "meal": "dinner",
+  "minAge": 1,
+  "minutes": 30,
+  "allergens": [],
+  "ingredients": [
+   {
+    "name": "Гречка",
+    "amount": 60,
+    "unit": "г"
+   },
+   {
+    "name": "Фарш индейки",
+    "amount": 120,
+    "unit": "г"
+   },
+   {
+    "name": "Морковь",
+    "amount": 1,
+    "unit": "шт"
+   }
+  ],
+  "steps": [
+   "Обжарьте фарш с морковью.",
+   "Добавьте гречку и воду.",
+   "Готовьте 20 минут."
+  ]
+ }
+]
