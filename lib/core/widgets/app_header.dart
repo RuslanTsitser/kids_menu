@@ -1,6 +1,6 @@
-import 'dart:io';
-
 import 'package:material_ui/material_ui.dart';
+
+import '../platform/app_platform.dart';
 
 /// Шапка экрана: на iOS заголовок по центру, на Android — слева.
 class AppHeader extends StatelessWidget {
@@ -18,7 +18,7 @@ class AppHeader extends StatelessWidget {
       child: SizedBox(
         height: 48,
         child: NavigationToolbar(
-          centerMiddle: Platform.isIOS,
+          centerMiddle: AppPlatform.isIOS,
           leading: Navigator.canPop(context) ? const BackButton() : null,
           middle: Text(title, style: Theme.of(context).textTheme.titleLarge),
           trailing: action,

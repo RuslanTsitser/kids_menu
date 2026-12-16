@@ -1,8 +1,7 @@
-import 'dart:io';
-
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
 
+import '../../core/platform/app_platform.dart';
+import '../../core/scanner/barcode_scanner.dart';
 import '../../core/widgets/app_header.dart';
 import 'product_result.dart';
 
@@ -14,33 +13,42 @@ class ScannerPage extends StatefulWidget {
 }
 
 class _ScannerPageState extends State<ScannerPage> {
+  final _scanner = BarcodeScanner();
   String? _barcode;
 
   @override
   Widget build(BuildContext context) {
-    final barcode = _barcode;
     return Scaffold(
       body: Column(
         children: [
           const AppHeader(title: 'Проверка продукта'),
           Expanded(
-            child: MobileScanner(
-              onDetect: (capture) {
-                final value = capture.barcodes.firstOrNull?.rawValue;
-                if (value != null) setState(() => _barcode = value);
-              },
-              errorBuilder: (context, error) => Center(
-                child: Text(
-                  Platform.isIOS
-                      ? 'Нет доступа. Настройки → Меню малыша → Камера'
-                      : 'Нет доступа. Настройки → Приложения → Меню малыша → Разрешения',
-                  textAlign: TextAlign.center,
-                ),
-              ),
+            child: _scanner.buildPreview(
+              onDetect: (barcode) => setState(() => _barcode = barcode),
+              permissionDenied: const _PermissionDenied(),
             ),
           ),
-          ProductResult(barcode: barcode),
+          ProductResult(barcode: _barcode),
         ],
+      ),
+    );
+  }
+}
+
+class _PermissionDenied extends StatelessWidget {
+  const _PermissionDenied();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Text(
+          AppPlatform.isIOS
+              ? 'Нет доступа к камере.\nНастройки → Меню малыша → Камера'
+              : 'Нет доступа к камере.\nНастройки → Приложения → Меню малыша → Разрешения',
+          textAlign: TextAlign.center,
+        ),
       ),
     );
   }

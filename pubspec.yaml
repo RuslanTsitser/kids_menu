@@ -7,6 +7,12 @@ environment:
   sdk: ^3.14.3
 
 dependencies:
+  # Релиз 3.0.0 не собирается на Flutter 3.50: берём исправление из PR 301.
+  device_preview:
+    git:
+      url: https://github.com/aloisdeniel/flutter_device_preview
+      ref: 6bfb56bd155288928aebf863e7f67b5dc27411cb
+      path: device_preview
   flutter:
     sdk: flutter
   material_ui: ^1.1.0

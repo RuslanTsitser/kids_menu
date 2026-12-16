@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/widgets/app_header.dart';
 import '../../data/app_state.dart';
 import '../../data/models.dart';
+import '../../web_playground/web_playground_button.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -14,7 +15,7 @@ class ProfilePage extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return Column(
       children: [
-        const AppHeader(title: 'Ребёнок'),
+        const AppHeader(title: 'Ребёнок', action: WebPlaygroundButton()),
         Expanded(
           child: ListView(
             padding: const EdgeInsets.all(20),
@@ -39,7 +40,9 @@ class ProfilePage extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text('Аллергены', style: text.titleMedium),
-              const SizedBox(height: 8),
+              const SizedBox(height: 4),
+              const Text('Блюда с ними не попадут в меню'),
+              const SizedBox(height: 12),
               Wrap(
                 spacing: 8,
                 runSpacing: 4,
@@ -58,7 +61,7 @@ class ProfilePage extends StatelessWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 24),
               TextFormField(
                 key: const Key('excluded_field'),
                 initialValue: child.excluded,

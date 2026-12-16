@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'core/platform/app_platform.dart';
 import 'data/app_state.dart';
 import 'features/menu/menu_page.dart';
 import 'features/profile/profile_page.dart';
@@ -18,6 +19,7 @@ class KidsMenuApp extends StatelessWidget {
         title: 'Меню малыша',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
+          platform: AppPlatform.targetPlatform,
           colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2E9E6B)),
         ),
         home: const HomePage(),
