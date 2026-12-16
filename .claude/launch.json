@@ -3,32 +3,19 @@
   "configurations": [
     {
       "name": "web-ios",
-      "runtimeExecutable": "fvm",
+      "runtimeExecutable": "scripts/web_run.sh",
       "runtimeArgs": [
-        "flutter",
-        "run",
-        "-d",
-        "web-server",
-        "--web-hostname",
-        "localhost",
-        "--web-port",
+        "ios",
         "8100"
       ],
       "port": 8100
     },
     {
       "name": "web-android",
-      "runtimeExecutable": "fvm",
+      "runtimeExecutable": "scripts/web_run.sh",
       "runtimeArgs": [
-        "flutter",
-        "run",
-        "-d",
-        "web-server",
-        "--web-hostname",
-        "localhost",
-        "--web-port",
-        "8101",
-        "--dart-define=WEB_PLATFORM=android"
+        "android",
+        "8101"
       ],
       "port": 8101
     }

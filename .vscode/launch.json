@@ -11,7 +11,8 @@
         "--web-hostname",
         "localhost",
         "--web-port",
-        "8100"
+        "8100",
+        "--dart-define-from-file=env/web_ios.json"
       ]
     },
     {
@@ -25,7 +26,7 @@
         "localhost",
         "--web-port",
         "8101",
-        "--dart-define=WEB_PLATFORM=android"
+        "--dart-define-from-file=env/web_android.json"
       ]
     },
     {
