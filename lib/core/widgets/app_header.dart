@@ -14,7 +14,10 @@ class AppHeader extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     return Container(
       color: colors.primaryContainer,
-      padding: const EdgeInsets.only(top: 28, bottom: 8),
+      padding: EdgeInsets.only(
+        top: MediaQuery.paddingOf(context).top + 4,
+        bottom: 8,
+      ),
       child: SizedBox(
         height: 48,
         child: NavigationToolbar(

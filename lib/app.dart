@@ -41,8 +41,6 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Чтобы нижняя панель не прыгала вместе с клавиатурой.
-      resizeToAvoidBottomInset: false,
       body: switch (_tab) {
         0 => const MenuPage(),
         1 => const ShoppingPage(),
