@@ -18,6 +18,24 @@
         "8101"
       ],
       "port": 8101
+    },
+    {
+      "name": "worktree-menu",
+      "runtimeExecutable": "scripts/worktree_run.sh",
+      "runtimeArgs": [
+        "feature/menu-screen",
+        "8102"
+      ],
+      "port": 8102
+    },
+    {
+      "name": "worktree-shopping",
+      "runtimeExecutable": "scripts/worktree_run.sh",
+      "runtimeArgs": [
+        "feature/shopping-screen",
+        "8103"
+      ],
+      "port": 8103
     }
   ]
 }

@@ -15,14 +15,16 @@ fvm flutter pub get
 iOS-вариант в браузере, http://localhost:8100:
 
 ```bash
-fvm flutter run -d web-server --web-hostname localhost --web-port 8100
+scripts/web_run.sh ios 8100
 ```
 
 Android-вариант, http://localhost:8101:
 
 ```bash
-fvm flutter run -d web-server --web-hostname localhost --web-port 8101 --dart-define=WEB_PLATFORM=android
+scripts/web_run.sh android 8101
 ```
+
+Платформа задаётся в `env/web_ios.json` и `env/web_android.json`.
 
 В VS Code оба сразу: конфигурация «iOS + Android в браузере».
 
@@ -33,21 +35,28 @@ fvm flutter run -d web-server --web-hostname localhost --web-port 8101 --dart-de
 | Ветка | Что в ней |
 | --- | --- |
 | `step-0-native` | Работает на телефоне, в браузере белый экран |
-| `step-1-web-ready` | Заглушки, рамки, конфиги платформ. Видны два бага вёрстки |
-| `step-2-bugs` | Оба бага исправлены, есть виджет-тесты |
-| `main` | То же, что `step-2-bugs` |
+| `step-1-web-ready` | Заглушки, рамки, окружение платформ |
+| `main` | Отсюда начинаем демо |
+| `feature/menu-screen` | Вёрстка экрана «Меню» |
+| `feature/shopping-screen` | Вёрстка экрана «Покупки» |
 
-Запустить другую ветку рядом, не переключая текущую. Например, версию с багами рядом с исправленной:
+Две ветки рядом, каждая в своей папке и на своём порту:
 
 ```bash
-scripts/worktree_run.sh step-1-web-ready 8102
+scripts/worktree_run.sh feature/menu-screen 8102
 ```
+
+```bash
+scripts/worktree_run.sh feature/shopping-screen 8103
+```
+
+Если ветки нет, скрипт создаст её от текущего коммита. Папки лежат рядом с проектом, в `kids_menu_worktrees/`.
 
 ## Как устроены заглушки
 
 | Что | На телефоне | В браузере | Приём |
 | --- | --- | --- | --- |
-| Платформа | `Platform` из `dart:io` | `--dart-define=WEB_PLATFORM` | `AppPlatform` |
+| Платформа | `Platform` из `dart:io` | `WEB_PLATFORM` из `env/` | `AppPlatform` |
 | Хранилище | файл | `localStorage` | условный импорт |
 | Камера | `mobile_scanner` | картинка и список товаров | фабрика с `kIsWeb` |
 | Экран и клавиатура | сам телефон | `device_preview` | пресеты iPhone 16 Pro и Galaxy S25 |
@@ -61,12 +70,12 @@ scripts/worktree_run.sh step-1-web-ready 8102
 Агенту не нужен эмулятор: хватает терминала и браузера, которым он умеет управлять. Каждому агенту — своя ветка, папка и порт. Пример задачи:
 
 ```text
-Запусти приложение: iPhone на порту 8100, Android на порту 8101.
-Пройди сценарий на обеих платформах: укажи аллергию, посмотри меню,
-проверь продукт по штрихкоду с доступом к камере и без него.
-Найди, что не видно или не нажимается. Исправь и пройди сценарий заново.
-На каждый найденный баг добавь виджет-тест.
-В конце перечисли, что нужно проверить на настоящем устройстве.
+Создай ворктри: scripts/worktree_run.sh fix/flow 8104
+Открой http://localhost:8104 и пройди сценарий как родитель:
+укажи аллергию ребёнка, посмотри меню, открой покупки.
+Найди, что работает неправильно, и исправь.
+Пройди сценарий заново и приложи скриншоты до и после.
+Добавь тест на найденный баг. Другие ветки не трогай.
 ```
 
 ## Браузер или устройство
