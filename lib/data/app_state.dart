@@ -24,6 +24,7 @@ class AppState extends ChangeNotifier {
   ChildProfile _child = const ChildProfile();
   Map<String, int> _swaps = {};
   Set<String> _bought = {};
+  List<Ingredient> _shoppingList = const [];
 
   static Future<AppState> load(AppStorage storage) async {
     final recipes = jsonDecode(
@@ -39,7 +40,9 @@ class AppState extends ChangeNotifier {
       ]),
       products: [for (final p in products as List) Product.fromJson(p)],
     );
-    state._restore(await storage.read());
+    state
+      .._restore(await storage.read())
+      .._rebuildShoppingList();
     return state;
   }
 
@@ -52,10 +55,7 @@ class AppState extends ChangeNotifier {
     shift: _swaps['$day-${meal.name}'] ?? 0,
   );
 
-  List<Ingredient> get shoppingList => MenuPlanner.shoppingList([
-    for (var day = 0; day < daysInWeek; day++)
-      for (final meal in Meal.values) ?recipeFor(day, meal),
-  ]);
+  List<Ingredient> get shoppingList => _shoppingList;
 
   bool isBought(Ingredient ingredient) => _bought.contains(ingredient.name);
 
@@ -66,6 +66,7 @@ class AppState extends ChangeNotifier {
 
   void swap(int day, Meal meal) {
     _swaps.update('$day-${meal.name}', (v) => v + 1, ifAbsent: () => 1);
+    _rebuildShoppingList();
     _changed();
   }
 
@@ -76,6 +77,13 @@ class AppState extends ChangeNotifier {
 
   Product? productByBarcode(String barcode) =>
       products.where((p) => p.barcode == barcode).firstOrNull;
+
+  void _rebuildShoppingList() {
+    _shoppingList = MenuPlanner.shoppingList([
+      for (var day = 0; day < daysInWeek; day++)
+        for (final meal in Meal.values) ?recipeFor(day, meal),
+    ]);
+  }
 
   void _restore(String? saved) {
     if (saved == null) return;
