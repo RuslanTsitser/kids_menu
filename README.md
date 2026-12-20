@@ -44,22 +44,22 @@ scripts/web_run.sh android 8101
 
 | Скрипт | Что передать | Что делает |
 | --- | --- | --- |
-| `scripts/worktree_create.sh` | ветку | создаёт ворктри (и ветку, если её нет), печатает папку |
-| `scripts/worktree_deps.sh` | папку | `flutter pub get` |
-| `scripts/worktree_web.sh` | папку, порт, `ios` или `android` | запускает веб |
-| `scripts/worktree_devtools.sh` | папку, страницу DevTools | открывает DevTools, по умолчанию инспектор виджетов |
-| `scripts/worktree_remove.sh` | папку | удаляет ворктри, ветка остаётся |
+| `scripts/worktree_create.sh` | ветку | создаёт ворктри (и ветку, если её нет) |
+| `scripts/worktree_deps.sh` | ветку | `flutter pub get` |
+| `scripts/worktree_web.sh` | ветку, порт, `ios` или `android` | запускает веб |
+| `scripts/worktree_devtools.sh` | ветку, страницу DevTools | открывает DevTools, по умолчанию инспектор виджетов |
+| `scripts/worktree_remove.sh` | ветку | удаляет ворктри, ветка остаётся |
 
 ```bash
-dir=$(scripts/worktree_create.sh feature/menu-screen)
-scripts/worktree_deps.sh "$dir"
-scripts/worktree_web.sh "$dir" 8102
+scripts/worktree_create.sh feature/menu-screen
+scripts/worktree_deps.sh feature/menu-screen
+scripts/worktree_web.sh feature/menu-screen 8102
 ```
 
 DevTools открывается, когда приложение уже открыто в браузере:
 
 ```bash
-scripts/worktree_devtools.sh "$dir"
+scripts/worktree_devtools.sh feature/menu-screen
 ```
 
 ## Как устроены заглушки
@@ -80,14 +80,14 @@ scripts/worktree_devtools.sh "$dir"
 Агенту не нужен эмулятор: хватает терминала и браузера, которым он умеет управлять. Flutter рисует веб на canvas, поэтому агент смотрит на экран как обычный пользователь: делает скриншот и кликает по координатам. Каждому агенту — своя ветка, папка и порт. Пример задачи:
 
 ```text
-Подготовь ворктри: dir=$(scripts/worktree_create.sh fix/flow),
-затем scripts/worktree_deps.sh "$dir" и scripts/worktree_web.sh "$dir" 8104.
+Подготовь ворктри: scripts/worktree_create.sh fix/flow,
+затем scripts/worktree_deps.sh fix/flow и scripts/worktree_web.sh fix/flow 8104.
 Открой http://localhost:8104 и пройди сценарий как родитель:
 укажи аллергию ребёнка, посмотри меню, открой покупки.
 Найди, что работает неправильно, и исправь.
 Пройди сценарий заново и приложи скриншоты до и после.
 Добавь тест на найденный баг. Другие ветки не трогай.
-Когда закончишь, останови сервер и удали ворктри: scripts/worktree_remove.sh "$dir".
+Когда закончишь, останови сервер и удали ворктри: scripts/worktree_remove.sh fix/flow.
 ```
 
 ## Браузер или устройство
