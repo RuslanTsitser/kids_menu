@@ -40,17 +40,27 @@ scripts/web_run.sh android 8101
 | `feature/menu-screen` | Вёрстка экрана «Меню» |
 | `feature/shopping-screen` | Вёрстка экрана «Покупки» |
 
-Две ветки рядом, каждая в своей папке и на своём порту:
+Каждая ветка живёт в своей папке (ворктри) и запускается на своём порту. Папки лежат рядом с проектом, в `kids_menu_worktrees/`.
+
+| Скрипт | Что передать | Что делает |
+| --- | --- | --- |
+| `scripts/worktree_create.sh` | ветку | создаёт ворктри (и ветку, если её нет), печатает папку |
+| `scripts/worktree_deps.sh` | папку | `flutter pub get` |
+| `scripts/worktree_web.sh` | папку, порт, `ios` или `android` | запускает веб |
+| `scripts/worktree_devtools.sh` | папку, страницу DevTools | открывает DevTools, по умолчанию инспектор виджетов |
+| `scripts/worktree_remove.sh` | папку | удаляет ворктри, ветка остаётся |
 
 ```bash
-scripts/worktree_run.sh feature/menu-screen 8102
+dir=$(scripts/worktree_create.sh feature/menu-screen)
+scripts/worktree_deps.sh "$dir"
+scripts/worktree_web.sh "$dir" 8102
 ```
+
+DevTools открывается, когда приложение уже открыто в браузере:
 
 ```bash
-scripts/worktree_run.sh feature/shopping-screen 8103
+scripts/worktree_devtools.sh "$dir"
 ```
-
-Если ветки нет, скрипт создаст её от текущего коммита. Папки лежат рядом с проектом, в `kids_menu_worktrees/`.
 
 ## Как устроены заглушки
 
@@ -67,15 +77,17 @@ scripts/worktree_run.sh feature/shopping-screen 8103
 
 ## Как этим пользуется ИИ-агент
 
-Агенту не нужен эмулятор: хватает терминала и браузера, которым он умеет управлять. Каждому агенту — своя ветка, папка и порт. Пример задачи:
+Агенту не нужен эмулятор: хватает терминала и браузера, которым он умеет управлять. Flutter рисует веб на canvas, поэтому агент смотрит на экран как обычный пользователь: делает скриншот и кликает по координатам. Каждому агенту — своя ветка, папка и порт. Пример задачи:
 
 ```text
-Создай ворктри: scripts/worktree_run.sh fix/flow 8104
+Подготовь ворктри: dir=$(scripts/worktree_create.sh fix/flow),
+затем scripts/worktree_deps.sh "$dir" и scripts/worktree_web.sh "$dir" 8104.
 Открой http://localhost:8104 и пройди сценарий как родитель:
 укажи аллергию ребёнка, посмотри меню, открой покупки.
 Найди, что работает неправильно, и исправь.
 Пройди сценарий заново и приложи скриншоты до и после.
 Добавь тест на найденный баг. Другие ветки не трогай.
+Когда закончишь, останови сервер и удали ворктри: scripts/worktree_remove.sh "$dir".
 ```
 
 ## Браузер или устройство

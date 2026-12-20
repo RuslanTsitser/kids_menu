@@ -21,18 +21,18 @@
     },
     {
       "name": "worktree-menu",
-      "runtimeExecutable": "scripts/worktree_run.sh",
+      "runtimeExecutable": "scripts/worktree_web.sh",
       "runtimeArgs": [
-        "feature/menu-screen",
+        "../kids_menu_worktrees/feature/menu-screen",
         "8102"
       ],
       "port": 8102
     },
     {
       "name": "worktree-shopping",
-      "runtimeExecutable": "scripts/worktree_run.sh",
+      "runtimeExecutable": "scripts/worktree_web.sh",
       "runtimeArgs": [
-        "feature/shopping-screen",
+        "../kids_menu_worktrees/feature/shopping-screen",
         "8103"
       ],
       "port": 8103

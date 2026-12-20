@@ -50,3 +50,6 @@ app.*.map.json
 # FVM Version Cache
 .fvm/
 .DS_Store
+
+# Создаётся DevTools при запуске
+devtools_options.yaml
