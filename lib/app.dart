@@ -1,20 +1,30 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
-import 'core/platform/app_platform.dart';
-import 'data/app_state.dart';
-import 'features/menu/menu_page.dart';
-import 'features/profile/profile_page.dart';
-import 'features/shopping/shopping_page.dart';
+import 'core/app_platform/app_platform.dart';
+import 'features/menu/presentation/menu_screen.dart';
+import 'features/menu/state_manager/menu_notifier.dart';
+import 'features/profile/presentation/profile_screen.dart';
+import 'features/profile/state_manager/profile_notifier.dart';
+import 'features/shopping/presentation/shopping_screen.dart';
+import 'features/shopping/state_manager/shopping_notifier.dart';
 
 class KidsMenuApp extends StatelessWidget {
-  const KidsMenuApp({required this.state, super.key});
-
-  final AppState state;
+  const KidsMenuApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return AppScope(
-      state: state,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ProfileNotifier()),
+        ChangeNotifierProvider(
+          create: (context) => MenuNotifier(context.read())..load(),
+        ),
+        ChangeNotifierProvider(
+          lazy: false,
+          create: (context) => ShoppingNotifier(context.read()),
+        ),
+      ],
       child: MaterialApp(
         title: 'Меню малыша',
         debugShowCheckedModeBanner: false,
@@ -22,29 +32,29 @@ class KidsMenuApp extends StatelessWidget {
           platform: AppPlatform.targetPlatform,
           colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2E9E6B)),
         ),
-        home: const HomePage(),
+        home: const _HomeScreen(),
       ),
     );
   }
 }
 
-class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+class _HomeScreen extends StatefulWidget {
+  const _HomeScreen();
 
   @override
-  State<HomePage> createState() => _HomePageState();
+  State<_HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomeScreenState extends State<_HomeScreen> {
   int _tab = 0;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: switch (_tab) {
-        0 => const MenuPage(),
-        1 => const ShoppingPage(),
-        _ => const ProfilePage(),
+        0 => const MenuScreen(),
+        1 => const ShoppingScreen(),
+        _ => const ProfileScreen(),
       },
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,

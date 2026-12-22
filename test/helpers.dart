@@ -1,36 +1,28 @@
 import 'package:device_preview/presets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kids_menu/app.dart';
-import 'package:kids_menu/core/storage/app_storage.dart';
-import 'package:kids_menu/data/app_state.dart';
+import 'package:kids_menu/core/services/local_storage/local_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 const phones = [DevicePresets.iPhone16Pro, DevicePresets.galaxyS25];
 
-class MemoryStorage implements AppStorage {
-  String? value;
-
-  @override
-  Future<String?> read() async => value;
-
-  @override
-  Future<void> write(String value) async => this.value = value;
+Future<void> initEmptyStorage() async {
+  SharedPreferences.setMockInitialValues({});
+  await LocalStorage.init();
 }
 
 /// Запускает приложение на экране с размерами и вырезами телефона.
-Future<AppState> pumpOnPhone(WidgetTester tester, DevicePreset phone) async {
+Future<void> pumpOnPhone(WidgetTester tester, DevicePreset phone) async {
+  final padding = FakeViewPadding(
+    top: phone.portraitPadding.top,
+    bottom: phone.portraitPadding.bottom,
+  );
   tester.view
     ..devicePixelRatio = 1
     ..physicalSize = phone.portraitSize
-    ..padding = FakeViewPadding(
-      top: phone.portraitPadding.top,
-      bottom: phone.portraitPadding.bottom,
-    )
-    ..viewPadding = FakeViewPadding(
-      top: phone.portraitPadding.top,
-      bottom: phone.portraitPadding.bottom,
-    );
+    ..padding = padding
+    ..viewPadding = padding;
   addTearDown(tester.view.reset);
-  final state = (await tester.runAsync(() => AppState.load(MemoryStorage())))!;
-  await tester.pumpWidget(KidsMenuApp(state: state));
-  return state;
+  await initEmptyStorage();
+  await tester.pumpWidget(const KidsMenuApp());
 }

@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Камера нужна, чтобы прочитать штрихкод и проверить состав продукта</string>
+	<string>Камера нужна, чтобы сфотографировать готовое блюдо</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>

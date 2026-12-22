@@ -2,82 +2,51 @@
 
 Демо к открытому уроку OTUS «ИИ проверяет iOS- и Android-интерфейс Flutter-приложения в браузере».
 
-Родитель указывает возраст и аллергии ребёнка, приложение собирает меню на неделю и список покупок. Продукт можно проверить по штрихкоду. Бэкенда нет, рецепты лежат в `assets/`. Это учебный пример, не медицинская рекомендация.
-
-Flutter 3.50.3 (закреплён в `.fvmrc`).
+Родитель указывает возраст и аллергии ребёнка, приложение собирает меню на неделю и список покупок. Учебный пример, не медицинская рекомендация.
 
 ## Запуск
 
+Flutter 3.50.3 (закреплён в `.fvmrc`).
+
 ```bash
 fvm flutter pub get
-```
-
-iOS-вариант в браузере, http://localhost:8100:
-
-```bash
 scripts/web_run.sh ios 8100
-```
-
-Android-вариант, http://localhost:8101:
-
-```bash
 scripts/web_run.sh android 8101
 ```
 
-Платформа задаётся в `env/web_ios.json` и `env/web_android.json`.
+После правки кода нажмите `r` в терминале.
 
-В VS Code оба сразу: конфигурация «iOS + Android в браузере».
+## Структура
 
-После правки кода нажмите `r` в терминале: обновления страницы мало. При первом открытии Flutter скачивает CanvasKit и шрифт эмодзи, поэтому перед вебинаром откройте обе вкладки заранее.
-
-## Ветки
-
-| Ветка | Что в ней |
-| --- | --- |
-| `step-0-native` | Работает на телефоне, в браузере белый экран |
-| `step-1-web-ready` | Заглушки, рамки, окружение платформ |
-| `main` | Отсюда начинаем демо |
-| `feature/menu-screen` | Вёрстка экрана «Меню» |
-| `feature/shopping-screen` | Вёрстка экрана «Покупки» |
-
-Каждая ветка живёт в своей папке (ворктри) и запускается на своём порту. Папки лежат рядом с проектом, в `kids_menu_worktrees/`.
-
-| Скрипт | Что передать | Что делает |
-| --- | --- | --- |
-| `scripts/worktree_create.sh` | ветку | создаёт ворктри (и ветку, если её нет) |
-| `scripts/worktree_deps.sh` | ветку | `flutter pub get` |
-| `scripts/worktree_web.sh` | ветку, порт, `ios` или `android` | запускает веб |
-| `scripts/worktree_devtools.sh` | ветку, страницу DevTools | открывает DevTools, по умолчанию инспектор виджетов |
-| `scripts/worktree_remove.sh` | ветку | удаляет ворктри, ветка остаётся |
-
-```bash
-scripts/worktree_create.sh feature/menu-screen
-scripts/worktree_deps.sh feature/menu-screen
-scripts/worktree_web.sh feature/menu-screen 8102
+```text
+lib/
+  core/
+    app_platform/     iOS или Android, клавиатура в браузере
+    services/         камера (телефон и заглушка для веба), хранилище
+    design_system/    общие виджеты
+  features/           menu, shopping, profile, camera
+    <фича>/
+      presentation/   экраны
+      state_manager/  ChangeNotifier и модели
+  app.dart
+  main.dart
 ```
 
-DevTools открывается, когда приложение уже открыто в браузере:
+`device_preview` подключён с коммита из [PR 301](https://github.com/aloisdeniel/flutter_device_preview/pull/301): релиз 3.0.0 не собирается на Flutter 3.50.3.
+
+## Ворктри
+
+Каждая ветка живёт в своей папке `../kids_menu_worktrees/<ветка>` и запускается на своём порту. Скрипты запускать из корня проекта.
 
 ```bash
-scripts/worktree_devtools.sh feature/menu-screen
+scripts/worktree_create.sh feature/menu-screen    # создать папку
+scripts/worktree_deps.sh feature/menu-screen      # flutter pub get
+scripts/worktree_web.sh feature/menu-screen 8102  # запустить веб
+scripts/worktree_devtools.sh feature/menu-screen  # открыть DevTools
+scripts/worktree_remove.sh feature/menu-screen    # удалить папку
 ```
 
-## Как устроены заглушки
-
-| Что | На телефоне | В браузере | Приём |
-| --- | --- | --- | --- |
-| Платформа | `Platform` из `dart:io` | `WEB_PLATFORM` из `env/` | `AppPlatform` |
-| Хранилище | файл | `localStorage` | условный импорт |
-| Камера | `mobile_scanner` | картинка и список товаров | фабрика с `kIsWeb` |
-| Экран и клавиатура | сам телефон | `device_preview` | пресеты iPhone 16 Pro и Galaxy S25 |
-
-`device_preview` 3.0.0 не собирается на Flutter 3.50.3, поэтому пакет подключён с коммита из [PR 301](https://github.com/aloisdeniel/flutter_device_preview/pull/301). Когда выйдет новая версия, верните обычную зависимость с pub.dev.
-
-Всё, что нужно только браузеру, лежит в `lib/web_playground/`. Значения для iOS и Android — в `mock_defaults_ios.dart` и `mock_defaults_android.dart`. На ходу их меняет кнопка с колбой на вкладке «Ребёнок».
-
-## Как этим пользуется ИИ-агент
-
-Агенту не нужен эмулятор: хватает терминала и браузера, которым он умеет управлять. Flutter рисует веб на canvas, поэтому агент смотрит на экран как обычный пользователь: делает скриншот и кликает по координатам. Каждому агенту — своя ветка, папка и порт. Пример задачи:
+## Задача для ИИ-агента
 
 ```text
 Подготовь ворктри: scripts/worktree_create.sh fix/flow,
@@ -89,19 +58,3 @@ scripts/worktree_devtools.sh feature/menu-screen
 Добавь тест на найденный баг. Другие ветки не трогай.
 Когда закончишь, останови сервер и удали ворктри: scripts/worktree_remove.sh fix/flow.
 ```
-
-## Браузер или устройство
-
-Можно проверить в браузере:
-
-- [ ] вёрстка под вырезом и системной полосой
-- [ ] поля ввода при открытой клавиатуре
-- [ ] длинные тексты, мелкий экран, крупный шрифт
-- [ ] отказ в разрешении
-
-Только на устройстве:
-
-- [ ] камера и распознавание штрихкода
-- [ ] системные диалоги разрешений
-- [ ] скорость, плавность, память
-- [ ] нативные плагины и сборка для магазина

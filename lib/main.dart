@@ -3,14 +3,13 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
-import 'core/storage/app_storage.dart';
-import 'data/app_state.dart';
-import 'web_playground/web_simulated_keyboard.dart';
+import 'core/app_platform/web_simulated_keyboard.dart';
+import 'core/services/local_storage/local_storage.dart';
 
 Future<void> main() async {
   if (kIsWeb) DevicePreview.enable();
   WidgetsFlutterBinding.ensureInitialized();
-  final state = await AppState.load(AppStorage());
+  await LocalStorage.init();
   if (kIsWeb) await WebSimulatedKeyboard.enable();
-  runApp(KidsMenuApp(state: state));
+  runApp(const KidsMenuApp());
 }
