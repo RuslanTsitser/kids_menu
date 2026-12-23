@@ -22,18 +22,14 @@ class _MenuScreenState extends State<MenuScreen> {
     final name = context.watch<ProfileNotifier>().child.name;
     return Column(
       children: [
-        AppHeader(title: name.isEmpty ? 'Меню на неделю' : 'Меню: $name'),
+        AppHeader(title: name.isEmpty ? 'Меню' : 'Меню: $name'),
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
           child: Row(
             children: [
               for (final (index, day) in MenuNotifier.days.indexed)
                 Expanded(
-                  child: _DayButton(
-                    label: day,
-                    selected: index == _day,
-                    onTap: () => setState(() => _day = index),
-                  ),
+                  child: _DayButton(label: day, selected: index == _day, onTap: () => setState(() => _day = index)),
                 ),
             ],
           ),
@@ -41,9 +37,7 @@ class _MenuScreenState extends State<MenuScreen> {
         Expanded(
           child: ListView(
             padding: const EdgeInsets.all(12),
-            children: [
-              for (final meal in Meal.values) _MealCard(day: _day, meal: meal),
-            ],
+            children: [for (final meal in Meal.values) _MealCard(day: _day, meal: meal)],
           ),
         ),
       ],
@@ -52,11 +46,7 @@ class _MenuScreenState extends State<MenuScreen> {
 }
 
 class _DayButton extends StatelessWidget {
-  const _DayButton({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
+  const _DayButton({required this.label, required this.selected, required this.onTap});
 
   final String label;
   final bool selected;
@@ -76,12 +66,7 @@ class _DayButton extends StatelessWidget {
           child: SizedBox(
             height: 44,
             child: Center(
-              child: Text(
-                label,
-                style: TextStyle(
-                  color: selected ? colors.onPrimary : colors.onSurface,
-                ),
-              ),
+              child: Text(label, style: TextStyle(color: selected ? colors.onPrimary : colors.onSurface)),
             ),
           ),
         ),
@@ -103,10 +88,7 @@ class _MealCard extends StatelessWidget {
     final recipe = menu.recipeFor(day, meal);
     if (recipe == null) {
       return Card(
-        child: ListTile(
-          title: Text(meal.title),
-          subtitle: const Text('Нет подходящих блюд — проверьте ограничения'),
-        ),
+        child: ListTile(title: Text(meal.title), subtitle: const Text('Нет подходящих блюд — проверьте ограничения')),
       );
     }
     return Card(
@@ -121,9 +103,7 @@ class _MealCard extends StatelessWidget {
           icon: const Icon(Icons.autorenew),
           onPressed: menu.canSwap(meal) ? () => menu.swap(day, meal) : null,
         ),
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => RecipeScreen(recipe: recipe)),
-        ),
+        onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => RecipeScreen(recipe: recipe))),
       ),
     );
   }
