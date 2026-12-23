@@ -29,7 +29,7 @@ void main() {
       ),
     );
 
-    for (var day = 0; day < MenuNotifier.days.length; day++) {
+    for (var day = 0; day < MenuNotifier.dayCount; day++) {
       for (final meal in Meal.values) {
         final recipe = menu.recipeFor(day, meal)!;
         expect(recipe.minAge, lessThanOrEqualTo(2));
@@ -70,7 +70,7 @@ void main() {
     await menu.load();
 
     var milk = 0;
-    for (var day = 0; day < MenuNotifier.days.length; day++) {
+    for (var day = 0; day < MenuNotifier.dayCount; day++) {
       for (final meal in Meal.values) {
         for (final item in menu.recipeFor(day, meal)!.ingredients) {
           if (item.name == 'Молоко') milk += item.amount;

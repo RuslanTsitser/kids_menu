@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/design_system/app_header.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../profile/state_manager/profile_notifier.dart';
 import '../state_manager/menu_notifier.dart';
 import '../state_manager/recipe.dart';
@@ -20,17 +21,18 @@ class _MenuScreenState extends State<MenuScreen> {
   @override
   Widget build(BuildContext context) {
     final name = context.watch<ProfileNotifier>().child.name;
+    final l10n = context.l10n;
     return Column(
       children: [
-        AppHeader(title: name.isEmpty ? 'Меню на неделю' : 'Меню: $name'),
+        AppHeader(title: name.isEmpty ? l10n.menuWeek : l10n.menuForName(name)),
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
           child: Row(
             children: [
-              for (final (index, day) in MenuNotifier.days.indexed)
+              for (var index = 0; index < MenuNotifier.dayCount; index++)
                 Expanded(
                   child: _DayButton(
-                    label: day,
+                    label: localizedDay(l10n, index),
                     selected: index == _day,
                     onTap: () => setState(() => _day = index),
                   ),
@@ -99,13 +101,14 @@ class _MealCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final menu = context.watch<MenuNotifier>();
+    final l10n = context.l10n;
     if (menu.isLoading) return const SizedBox.shrink();
     final recipe = menu.recipeFor(day, meal);
     if (recipe == null) {
       return Card(
         child: ListTile(
-          title: Text(meal.title),
-          subtitle: const Text('Нет подходящих блюд — проверьте ограничения'),
+          title: Text(meal.title(l10n)),
+          subtitle: Text(l10n.noMatchingDishes),
         ),
       );
     }
@@ -114,10 +117,10 @@ class _MealCard extends StatelessWidget {
       child: ListTile(
         contentPadding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
         leading: Text(recipe.emoji, style: const TextStyle(fontSize: 32)),
-        title: Text(recipe.title),
-        subtitle: Text('${meal.title} · ${recipe.minutes} мин'),
+        title: Text(recipe.localizedTitle(context)),
+        subtitle: Text(l10n.mealMinutes(meal.title(l10n), recipe.minutes)),
         trailing: IconButton(
-          tooltip: 'Заменить блюдо',
+          tooltip: l10n.swapDish,
           icon: const Icon(Icons.autorenew),
           onPressed: menu.canSwap(meal) ? () => menu.swap(day, meal) : null,
         ),

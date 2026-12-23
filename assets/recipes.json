@@ -14,22 +14,30 @@
    {
     "name": "Овсяные хлопья",
     "amount": 40,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Oat flakes"
    },
    {
     "name": "Молоко",
     "amount": 150,
-    "unit": "мл"
+    "unit": "мл",
+    "name_en": "Milk"
    },
    {
     "name": "Банан",
     "amount": 1,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Banana"
    }
   ],
   "steps": [
    "Сварите хлопья на молоке 5 минут.",
    "Добавьте размятый банан."
+  ],
+  "title_en": "Oatmeal with banana",
+  "steps_en": [
+   "Cook the flakes in milk for 5 minutes.",
+   "Add the mashed banana."
   ]
  },
  {
@@ -47,23 +55,32 @@
    {
     "name": "Яйца",
     "amount": 2,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Eggs"
    },
    {
     "name": "Молоко",
     "amount": 50,
-    "unit": "мл"
+    "unit": "мл",
+    "name_en": "Milk"
    },
    {
     "name": "Брокколи",
     "amount": 80,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Broccoli"
    }
   ],
   "steps": [
    "Отварите брокколи до мягкости.",
    "Залейте взбитыми яйцами с молоком.",
    "Готовьте под крышкой 7 минут."
+  ],
+  "title_en": "Broccoli omelette",
+  "steps_en": [
+   "Boil the broccoli until soft.",
+   "Pour in the beaten eggs with milk.",
+   "Cook covered for 7 minutes."
   ]
  },
  {
@@ -78,17 +95,24 @@
    {
     "name": "Гречка",
     "amount": 50,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Buckwheat"
    },
    {
     "name": "Груша",
     "amount": 1,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Pear"
    }
   ],
   "steps": [
    "Сварите гречку.",
    "Добавьте тёртую грушу."
+  ],
+  "title_en": "Buckwheat porridge with pear",
+  "steps_en": [
+   "Cook the buckwheat.",
+   "Add the grated pear."
   ]
  },
  {
@@ -107,23 +131,32 @@
    {
     "name": "Творог",
     "amount": 200,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Cottage cheese"
    },
    {
     "name": "Яйца",
     "amount": 1,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Eggs"
    },
    {
     "name": "Мука",
     "amount": 30,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Flour"
    }
   ],
   "steps": [
    "Смешайте ингредиенты.",
    "Сформируйте сырники.",
    "Запекайте 20 минут при 180 °C."
+  ],
+  "title_en": "Oven-baked syrniki",
+  "steps_en": [
+   "Mix the ingredients.",
+   "Shape the syrniki.",
+   "Bake for 20 minutes at 180 °C."
   ]
  },
  {
@@ -138,17 +171,24 @@
    {
     "name": "Рис",
     "amount": 40,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Rice"
    },
    {
     "name": "Тыква",
     "amount": 100,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Pumpkin"
    }
   ],
   "steps": [
    "Сварите рис с кубиками тыквы.",
    "Разомните вилкой."
+  ],
+  "title_en": "Rice porridge with pumpkin",
+  "steps_en": [
+   "Cook the rice with pumpkin cubes.",
+   "Mash with a fork."
   ]
  },
  {
@@ -165,28 +205,38 @@
    {
     "name": "Куриное филе",
     "amount": 120,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Chicken fillet"
    },
    {
     "name": "Вермишель",
     "amount": 30,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Vermicelli"
    },
    {
     "name": "Морковь",
     "amount": 1,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Carrot"
    },
    {
     "name": "Картофель",
     "amount": 2,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Potato"
    }
   ],
   "steps": [
    "Сварите бульон из филе.",
    "Добавьте овощи на 15 минут.",
    "Всыпьте вермишель за 5 минут до конца."
+  ],
+  "title_en": "Chicken noodle soup",
+  "steps_en": [
+   "Make a broth from the fillet.",
+   "Add the vegetables for 15 minutes.",
+   "Add the vermicelli 5 minutes before the end."
   ]
  },
  {
@@ -201,28 +251,38 @@
    {
     "name": "Фарш индейки",
     "amount": 150,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Turkey mince"
    },
    {
     "name": "Рис",
     "amount": 40,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Rice"
    },
    {
     "name": "Морковь",
     "amount": 1,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Carrot"
    },
    {
     "name": "Кабачок",
     "amount": 100,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Zucchini"
    }
   ],
   "steps": [
    "Смешайте фарш с рисом.",
    "Сформируйте тефтели.",
    "Тушите с овощами 25 минут."
+  ],
+  "title_en": "Turkey meatballs with rice and vegetable sauce",
+  "steps_en": [
+   "Mix the mince with the rice.",
+   "Shape the meatballs.",
+   "Stew with the vegetables for 25 minutes."
   ]
  },
  {
@@ -240,23 +300,32 @@
    {
     "name": "Треска",
     "amount": 120,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Cod"
    },
    {
     "name": "Картофель",
     "amount": 3,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Potato"
    },
    {
     "name": "Молоко",
     "amount": 50,
-    "unit": "мл"
+    "unit": "мл",
+    "name_en": "Milk"
    }
   ],
   "steps": [
    "Приготовьте треску на пару.",
    "Сделайте пюре с молоком.",
    "Проверьте рыбу на кости."
+  ],
+  "title_en": "Cod with mashed potatoes",
+  "steps_en": [
+   "Steam the cod.",
+   "Make mashed potatoes with milk.",
+   "Check the fish for bones."
   ]
  },
  {
@@ -271,22 +340,30 @@
    {
     "name": "Красная чечевица",
     "amount": 60,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Red lentils"
    },
    {
     "name": "Морковь",
     "amount": 1,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Carrot"
    },
    {
     "name": "Картофель",
     "amount": 1,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Potato"
    }
   ],
   "steps": [
    "Сварите овощи с чечевицей.",
    "Пробейте блендером."
+  ],
+  "title_en": "Lentil cream soup",
+  "steps_en": [
+   "Cook the vegetables with the lentils.",
+   "Blend until smooth."
   ]
  },
  {
@@ -304,23 +381,32 @@
    {
     "name": "Паста",
     "amount": 60,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Pasta"
    },
    {
     "name": "Помидоры",
     "amount": 2,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Tomatoes"
    },
    {
     "name": "Сыр",
     "amount": 30,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Cheese"
    }
   ],
   "steps": [
    "Отварите пасту.",
    "Потушите помидоры 10 минут.",
    "Смешайте и посыпьте сыром."
+  ],
+  "title_en": "Pasta with tomato sauce and cheese",
+  "steps_en": [
+   "Boil the pasta.",
+   "Stew the tomatoes for 10 minutes.",
+   "Mix and sprinkle with cheese."
   ]
  },
  {
@@ -337,16 +423,22 @@
    {
     "name": "Йогурт без сахара",
     "amount": 120,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Unsweetened yogurt"
    },
    {
     "name": "Ягоды",
     "amount": 50,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Berries"
    }
   ],
   "steps": [
    "Смешайте йогурт с размятыми ягодами."
+  ],
+  "title_en": "Yogurt with berries",
+  "steps_en": [
+   "Mix the yogurt with mashed berries."
   ]
  },
  {
@@ -361,12 +453,18 @@
    {
     "name": "Яблоко",
     "amount": 1,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Apple"
    }
   ],
   "steps": [
    "Запекайте 20 минут при 180 °C.",
    "Остудите и снимите кожуру."
+  ],
+  "title_en": "Baked apple",
+  "steps_en": [
+   "Bake for 20 minutes at 180 °C.",
+   "Cool and peel."
   ]
  },
  {
@@ -381,17 +479,24 @@
    {
     "name": "Нут",
     "amount": 80,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Chickpeas"
    },
    {
     "name": "Огурец",
     "amount": 1,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Cucumber"
    }
   ],
   "steps": [
    "Пробейте варёный нут блендером.",
    "Подайте с огурцом."
+  ],
+  "title_en": "Hummus with cucumber sticks",
+  "steps_en": [
+   "Blend the cooked chickpeas.",
+   "Serve with cucumber."
   ]
  },
  {
@@ -408,17 +513,24 @@
    {
     "name": "Банан",
     "amount": 1,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Banana"
    },
    {
     "name": "Арахисовая паста",
     "amount": 15,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Peanut butter"
    }
   ],
   "steps": [
    "Нарежьте банан.",
    "Намажьте тонким слоем пасту."
+  ],
+  "title_en": "Banana with peanut butter",
+  "steps_en": [
+   "Slice the banana.",
+   "Spread a thin layer of the butter."
   ]
  },
  {
@@ -433,16 +545,22 @@
    {
     "name": "Груша",
     "amount": 1,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Pear"
    },
    {
     "name": "Шпинат",
     "amount": 30,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Spinach"
    }
   ],
   "steps": [
    "Взбейте всё в блендере."
+  ],
+  "title_en": "Pear and spinach smoothie",
+  "steps_en": [
+   "Blend everything."
   ]
  },
  {
@@ -459,22 +577,30 @@
    {
     "name": "Фарш индейки",
     "amount": 150,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Turkey mince"
    },
    {
     "name": "Кабачок",
     "amount": 100,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Zucchini"
    },
    {
     "name": "Яйца",
     "amount": 1,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Eggs"
    }
   ],
   "steps": [
    "Смешайте фарш с тёртым кабачком и яйцом.",
    "Готовьте на пару 25 минут."
+  ],
+  "title_en": "Steamed zucchini patties",
+  "steps_en": [
+   "Mix the mince with grated zucchini and egg.",
+   "Steam for 25 minutes."
   ]
  },
  {
@@ -491,18 +617,26 @@
    {
     "name": "Лосось",
     "amount": 120,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Salmon"
    },
    {
     "name": "Рис",
     "amount": 50,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Rice"
    }
   ],
   "steps": [
    "Запеките лосось 15 минут.",
    "Отварите рис.",
    "Проверьте рыбу на кости."
+  ],
+  "title_en": "Salmon with rice",
+  "steps_en": [
+   "Bake the salmon for 15 minutes.",
+   "Boil the rice.",
+   "Check the fish for bones."
   ]
  },
  {
@@ -517,27 +651,36 @@
    {
     "name": "Куриное филе",
     "amount": 120,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Chicken fillet"
    },
    {
     "name": "Кабачок",
     "amount": 100,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Zucchini"
    },
    {
     "name": "Картофель",
     "amount": 2,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Potato"
    },
    {
     "name": "Помидоры",
     "amount": 1,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Tomatoes"
    }
   ],
   "steps": [
    "Нарежьте всё кубиками.",
    "Тушите 25 минут."
+  ],
+  "title_en": "Vegetable stew with chicken",
+  "steps_en": [
+   "Cut everything into cubes.",
+   "Stew for 25 minutes."
   ]
  },
  {
@@ -555,22 +698,30 @@
    {
     "name": "Творог",
     "amount": 250,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Cottage cheese"
    },
    {
     "name": "Яйца",
     "amount": 1,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Eggs"
    },
    {
     "name": "Яблоко",
     "amount": 1,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Apple"
    }
   ],
   "steps": [
    "Смешайте творог, яйцо и яблоко.",
    "Запекайте 30 минут при 180 °C."
+  ],
+  "title_en": "Cottage cheese bake",
+  "steps_en": [
+   "Mix the cottage cheese, egg, and apple.",
+   "Bake for 30 minutes at 180 °C."
   ]
  },
  {
@@ -585,23 +736,32 @@
    {
     "name": "Гречка",
     "amount": 60,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Buckwheat"
    },
    {
     "name": "Фарш индейки",
     "amount": 120,
-    "unit": "г"
+    "unit": "г",
+    "name_en": "Turkey mince"
    },
    {
     "name": "Морковь",
     "amount": 1,
-    "unit": "шт"
+    "unit": "шт",
+    "name_en": "Carrot"
    }
   ],
   "steps": [
    "Обжарьте фарш с морковью.",
    "Добавьте гречку и воду.",
    "Готовьте 20 минут."
+  ],
+  "title_en": "Buckwheat with turkey",
+  "steps_en": [
+   "Fry the mince with the carrot.",
+   "Add the buckwheat and water.",
+   "Cook for 20 minutes."
   ]
  }
 ]

@@ -1,0 +1,71 @@
+{
+  "@@locale": "en",
+  "appTitle": "Kids Menu",
+  "navMenu": "Menu",
+  "navShopping": "Shopping",
+  "navChild": "Child",
+  "menuWeek": "Weekly menu",
+  "menuForName": "Menu: {name}",
+  "@menuForName": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "dayMon": "Mon",
+  "dayTue": "Tue",
+  "dayWed": "Wed",
+  "dayThu": "Thu",
+  "dayFri": "Fri",
+  "daySat": "Sat",
+  "daySun": "Sun",
+  "breakfast": "Breakfast",
+  "lunch": "Lunch",
+  "snack": "Snack",
+  "dinner": "Dinner",
+  "noMatchingDishes": "No matching dishes — check restrictions",
+  "swapDish": "Swap dish",
+  "mealMinutes": "{meal} · {minutes} min",
+  "@mealMinutes": {
+    "placeholders": {
+      "meal": { "type": "String" },
+      "minutes": { "type": "int" }
+    }
+  },
+  "recipeMeta": "{minutes} min · from age {age}",
+  "@recipeMeta": {
+    "placeholders": {
+      "minutes": { "type": "int" },
+      "age": { "type": "int" }
+    }
+  },
+  "ingredients": "Ingredients",
+  "cooking": "Method",
+  "takePhoto": "Photograph the dish",
+  "retakePhoto": "Retake",
+  "dishPhoto": "Dish photo",
+  "cameraUnavailable": "Camera unavailable. Check permission in settings.",
+  "shutter": "Capture",
+  "childName": "Name",
+  "ageLabel": "Age: {age}",
+  "@ageLabel": {
+    "placeholders": {
+      "age": { "type": "int" }
+    }
+  },
+  "allergens": "Allergens",
+  "allergensHint": "Dishes with these stay out of the menu",
+  "allergenMilk": "Milk",
+  "allergenEggs": "Eggs",
+  "allergenGluten": "Gluten",
+  "allergenNuts": "Nuts",
+  "allergenFish": "Fish",
+  "excludedLabel": "Also avoid",
+  "excludedHint": "For example: salmon, pumpkin",
+  "disclaimer": "Teaching example, not medical advice.",
+  "language": "Language",
+  "languageRu": "Русский",
+  "languageEn": "English",
+  "unitG": "g",
+  "unitMl": "ml",
+  "unitPcs": "pcs"
+}

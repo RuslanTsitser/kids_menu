@@ -14,7 +14,7 @@ class MenuNotifier extends ChangeNotifier {
   }
 
   static const _key = 'swaps';
-  static const days = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+  static const dayCount = 7;
 
   final ProfileNotifier _profile;
 
