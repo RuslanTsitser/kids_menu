@@ -1,29 +1,34 @@
 import '../../profile/state_manager/child_profile.dart';
 
-enum Meal {
-  breakfast('Завтрак'),
-  lunch('Обед'),
-  snack('Полдник'),
-  dinner('Ужин');
-
-  const Meal(this.title);
-
-  final String title;
-}
+enum Meal { breakfast, lunch, snack, dinner }
 
 class Ingredient {
-  const Ingredient(this.name, this.amount, this.unit);
+  const Ingredient({
+    required this.name,
+    required this.nameEn,
+    required this.amount,
+    required this.unit,
+  });
 
   final String name;
+  final String nameEn;
   final int amount;
   final String unit;
 
-  String get amountText => '$amount $unit';
+  /// Стабильный ключ для списка покупок: язык интерфейса его не меняет.
+  String get key => '$name|$unit';
+
+  bool matches(String word) {
+    final needle = word.toLowerCase();
+    return name.toLowerCase().contains(needle) ||
+        nameEn.toLowerCase().contains(needle);
+  }
 }
 
 class Recipe {
   Recipe.fromJson(Map<String, dynamic> json)
     : title = json['title'] as String,
+      titleEn = json['title_en'] as String,
       emoji = json['emoji'] as String,
       meal = Meal.values.byName(json['meal'] as String),
       minAge = json['minAge'] as int,
@@ -35,14 +40,17 @@ class Recipe {
       ingredients = [
         for (final i in json['ingredients'] as List)
           Ingredient(
-            i['name'] as String,
-            i['amount'] as int,
-            i['unit'] as String,
+            name: i['name'] as String,
+            nameEn: i['name_en'] as String,
+            amount: i['amount'] as int,
+            unit: i['unit'] as String,
           ),
       ],
-      steps = [for (final step in json['steps'] as List) step as String];
+      steps = [for (final step in json['steps'] as List) step as String],
+      stepsEn = [for (final step in json['steps_en'] as List) step as String];
 
   final String title;
+  final String titleEn;
   final String emoji;
   final Meal meal;
   final int minAge;
@@ -50,6 +58,7 @@ class Recipe {
   final Set<Allergen> allergens;
   final List<Ingredient> ingredients;
   final List<String> steps;
+  final List<String> stepsEn;
 
   bool suits(ChildProfile child) {
     final excluded = child.excluded
@@ -59,6 +68,6 @@ class Recipe {
         .where((word) => word.isNotEmpty);
     return child.age >= minAge &&
         allergens.intersection(child.allergens).isEmpty &&
-        !ingredients.any((i) => excluded.any(i.name.toLowerCase().contains));
+        !ingredients.any((i) => excluded.any(i.matches));
   }
 }

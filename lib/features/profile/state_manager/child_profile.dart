@@ -1,14 +1,4 @@
-enum Allergen {
-  milk('Молоко'),
-  eggs('Яйца'),
-  gluten('Глютен'),
-  nuts('Орехи'),
-  fish('Рыба');
-
-  const Allergen(this.title);
-
-  final String title;
-}
+enum Allergen { milk, eggs, gluten, nuts, fish }
 
 class ChildProfile {
   const ChildProfile({

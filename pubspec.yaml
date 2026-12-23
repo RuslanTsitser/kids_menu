@@ -16,6 +16,9 @@ dependencies:
   flutter:
     sdk: flutter
   camera: ^0.12.0
+  flutter_localizations:
+    sdk: flutter
+  intl: any
   material_ui: ^1.1.0
   provider: ^6.1.6
   shared_preferences: ^2.5.6
@@ -26,6 +29,8 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
 flutter:
+  generate: true
   uses-material-design: true
   assets:
     - assets/recipes.json
+    - assets/camera_stub.png

@@ -22,10 +22,10 @@ class ShoppingNotifier extends ChangeNotifier {
 
   List<Ingredient> get items => _items;
 
-  bool isBought(Ingredient item) => _bought.contains(item.name);
+  bool isBought(Ingredient item) => _bought.contains(item.key);
 
   void toggleBought(Ingredient item) {
-    if (!_bought.remove(item.name)) _bought.add(item.name);
+    if (!_bought.remove(item.key)) _bought.add(item.key);
     LocalStorage.write(_key, jsonEncode(_bought.toList()));
     notifyListeners();
   }
@@ -33,12 +33,16 @@ class ShoppingNotifier extends ChangeNotifier {
   /// Складывает одинаковые продукты всех блюд недели.
   void _updateItems() {
     final totals = <String, Ingredient>{};
-    for (var day = 0; day < MenuNotifier.days.length; day++) {
+    for (var day = 0; day < MenuNotifier.dayCount; day++) {
       for (final meal in Meal.values) {
         for (final item in _menu.recipeFor(day, meal)?.ingredients ?? []) {
-          final key = '${item.name}|${item.unit}';
-          final amount = item.amount + (totals[key]?.amount ?? 0);
-          totals[key] = Ingredient(item.name, amount, item.unit);
+          final amount = item.amount + (totals[item.key]?.amount ?? 0);
+          totals[item.key] = Ingredient(
+            name: item.name,
+            nameEn: item.nameEn,
+            amount: amount,
+            unit: item.unit,
+          );
         }
       }
     }

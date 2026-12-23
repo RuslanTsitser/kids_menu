@@ -1,0 +1,71 @@
+{
+  "@@locale": "ru",
+  "appTitle": "Меню малыша",
+  "navMenu": "Меню",
+  "navShopping": "Покупки",
+  "navChild": "Ребёнок",
+  "menuWeek": "Меню на неделю",
+  "menuForName": "Меню: {name}",
+  "@menuForName": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "dayMon": "Пн",
+  "dayTue": "Вт",
+  "dayWed": "Ср",
+  "dayThu": "Чт",
+  "dayFri": "Пт",
+  "daySat": "Сб",
+  "daySun": "Вс",
+  "breakfast": "Завтрак",
+  "lunch": "Обед",
+  "snack": "Полдник",
+  "dinner": "Ужин",
+  "noMatchingDishes": "Нет подходящих блюд — проверьте ограничения",
+  "swapDish": "Заменить блюдо",
+  "mealMinutes": "{meal} · {minutes} мин",
+  "@mealMinutes": {
+    "placeholders": {
+      "meal": { "type": "String" },
+      "minutes": { "type": "int" }
+    }
+  },
+  "recipeMeta": "{minutes} мин · с {age} лет",
+  "@recipeMeta": {
+    "placeholders": {
+      "minutes": { "type": "int" },
+      "age": { "type": "int" }
+    }
+  },
+  "ingredients": "Продукты",
+  "cooking": "Приготовление",
+  "takePhoto": "Сфотографировать блюдо",
+  "retakePhoto": "Переснять",
+  "dishPhoto": "Фото блюда",
+  "cameraUnavailable": "Камера недоступна. Проверьте разрешение в настройках.",
+  "shutter": "Снять",
+  "childName": "Имя",
+  "ageLabel": "Возраст: {age}",
+  "@ageLabel": {
+    "placeholders": {
+      "age": { "type": "int" }
+    }
+  },
+  "allergens": "Аллергены",
+  "allergensHint": "Блюда с ними не попадут в меню",
+  "allergenMilk": "Молоко",
+  "allergenEggs": "Яйца",
+  "allergenGluten": "Глютен",
+  "allergenNuts": "Орехи",
+  "allergenFish": "Рыба",
+  "excludedLabel": "Что ещё нельзя",
+  "excludedHint": "Например: лосось, тыква",
+  "disclaimer": "Учебный пример, не медицинская рекомендация.",
+  "language": "Язык",
+  "languageRu": "Русский",
+  "languageEn": "English",
+  "unitG": "г",
+  "unitMl": "мл",
+  "unitPcs": "шт"
+}

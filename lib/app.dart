@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'core/app_platform/app_platform.dart';
+import 'core/l10n/l10n.dart';
+import 'core/l10n/locale_notifier.dart';
 import 'features/menu/presentation/menu_screen.dart';
 import 'features/menu/state_manager/menu_notifier.dart';
 import 'features/profile/presentation/profile_screen.dart';
@@ -16,6 +18,7 @@ class KidsMenuApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        ChangeNotifierProvider(create: (_) => LocaleNotifier()),
         ChangeNotifierProvider(create: (_) => ProfileNotifier()),
         ChangeNotifierProvider(
           create: (context) => MenuNotifier(context.read())..load(),
@@ -25,14 +28,33 @@ class KidsMenuApp extends StatelessWidget {
           create: (context) => ShoppingNotifier(context.read()),
         ),
       ],
-      child: MaterialApp(
-        title: 'Меню малыша',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          platform: AppPlatform.targetPlatform,
-          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2E9E6B)),
+      child: Consumer<LocaleNotifier>(
+        builder: (context, locales, _) => MaterialApp(
+          onGenerateTitle: (context) => context.l10n.appTitle,
+          debugShowCheckedModeBanner: false,
+          locale: locales.locale,
+          localeResolutionCallback: (locale, supported) {
+            if (locale == null) return const Locale('ru');
+            for (final supportedLocale in supported) {
+              if (supportedLocale.languageCode == locale.languageCode) {
+                return supportedLocale;
+              }
+            }
+            return const Locale('ru');
+          },
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: ThemeData(
+            platform: AppPlatform.targetPlatform,
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: const Color(0xFF2E9E6B),
+            ),
+          ),
+          home: const _HomeScreen(),
         ),
-        home: const _HomeScreen(),
       ),
     );
   }
@@ -50,6 +72,7 @@ class _HomeScreenState extends State<_HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       body: switch (_tab) {
         0 => const MenuScreen(),
@@ -59,13 +82,19 @@ class _HomeScreenState extends State<_HomeScreen> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (tab) => setState(() => _tab = tab),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.restaurant), label: 'Меню'),
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.shopping_basket),
-            label: 'Покупки',
+            icon: const Icon(Icons.restaurant),
+            label: l10n.navMenu,
           ),
-          NavigationDestination(icon: Icon(Icons.child_care), label: 'Ребёнок'),
+          NavigationDestination(
+            icon: const Icon(Icons.shopping_basket),
+            label: l10n.navShopping,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.child_care),
+            label: l10n.navChild,
+          ),
         ],
       ),
     );
